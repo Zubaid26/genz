@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="800" height="1000">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </radialGradient>
+    <filter id="dropShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)" />
+  <circle cx="200" cy="45" r="12" fill="none" stroke="#94a3b8" stroke-width="3" />
+  <line x1="200" y1="57" x2="200" y2="75" stroke="#94a3b8" stroke-width="3" />
+  <g filter="url(#dropShadow)">
+    
+      <path d="M 165 95 Q 200 120 235 95" stroke="#27272a" stroke-width="8" fill="none" stroke-linecap="round" />
+      <path d="M 145 95 L 80 155 L 115 185 L 150 145 Z" fill="#18181b" stroke="#1a202c" stroke-width="4" />
+      <path d="M 255 95 L 320 155 L 285 185 L 250 145 Z" fill="#18181b" stroke="#1a202c" stroke-width="4" />
+      <path d="M 145 95 L 255 95 L 260 330 L 140 330 Z" fill="#18181b" stroke="#1a202c" stroke-width="4" />
+      <rect x="175" y="160" width="50" height="26" rx="4" fill="#27272a" opacity="0.6" />
+    
+  </g>
+</svg>

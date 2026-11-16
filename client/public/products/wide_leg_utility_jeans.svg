@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="800" height="1000">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </radialGradient>
+    <filter id="dropShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18" />
+    </filter>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)" />
+  <circle cx="200" cy="45" r="12" fill="none" stroke="#94a3b8" stroke-width="3" />
+  <line x1="200" y1="57" x2="200" y2="75" stroke="#94a3b8" stroke-width="3" />
+  <g filter="url(#dropShadow)">
+    
+      <path d="M 120 100 L 280 100 L 285 130 L 115 130 Z" fill="#2563eb" stroke="#1a202c" stroke-width="4" />
+      <rect x="135" y="96" width="8" height="36" rx="2" fill="#1e40af" />
+      <rect x="196" y="96" width="8" height="36" rx="2" fill="#1e40af" />
+      <rect x="257" y="96" width="8" height="36" rx="2" fill="#1e40af" />
+      <path d="M 115 130 L 105 450 L 185 450 L 195 240 L 205 240 L 215 450 L 295 450 L 285 130 Z" fill="#2563eb" stroke="#1a202c" stroke-width="4" />
+      <path d="M 125 140 Q 140 180 165 170" stroke="#1e40af" stroke-width="3" fill="none" />
+      <path d="M 275 140 Q 260 180 235 170" stroke="#1e40af" stroke-width="3" fill="none" />
+      <path d="M 200 130 L 200 200 Q 190 215 185 210" stroke="#1e40af" stroke-width="3" fill="none" />
+      <line x1="105" y1="440" x2="185" y2="440" stroke="#1e40af" stroke-width="3" />
+      <line x1="215" y1="440" x2="295" y2="440" stroke="#1e40af" stroke-width="3" />
+    
+  </g>
+</svg>
