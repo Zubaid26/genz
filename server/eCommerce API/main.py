@@ -52,6 +52,13 @@ class AITryOnResponse(BaseModel):
     result_image: Optional[str] = None  # Base64 encoded image
 
 
+class AITryOnAsyncRequest(AITryOnRequest):
+    """Same as AITryOnRequest, plus where to deliver the result once it's ready."""
+    job_id: str
+    callback_url: str
+    callback_secret: Optional[str] = None
+
+
 @app.get("/")
 async def root():
     return {
@@ -149,6 +156,89 @@ async def ai_virtual_try_on(request: AITryOnRequest):
                     os.remove(p)
             except Exception:
                 pass
+
+
+def _run_job_and_deliver(
+    job_id: str,
+    callback_url: str,
+    callback_secret: Optional[str],
+    person_path: str,
+    garment_path: str,
+    category: str,
+    seed: int,
+    denoise_steps: int,
+):
+    """Runs on a worker thread: does the (slow) GPU generation, then POSTs the
+    result back to the caller's callback_url. This can take minutes — that's
+    fine here because this process has no request timeout of its own, unlike
+    the Vercel function that dispatched the job."""
+    try:
+        result_bytes = fashn_client.run_try_on(person_path, garment_path, category, seed, denoise_steps)
+        payload = {
+            "job_id": job_id,
+            "success": True,
+            "result_image": base64.b64encode(result_bytes).decode(),
+        }
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        payload = {"job_id": job_id, "success": False, "message": f"AI try-on failed: {str(e)}"}
+    finally:
+        for p in (person_path, garment_path):
+            try:
+                if p and os.path.exists(p):
+                    os.remove(p)
+            except Exception:
+                pass
+
+    try:
+        requests.post(
+            callback_url,
+            json=payload,
+            headers={"X-Callback-Secret": callback_secret or ""},
+            timeout=20,
+        )
+    except Exception as e:
+        print(f"Failed to deliver try-on callback for job {job_id}: {e}")
+
+
+@app.post("/api/ai-try-on-async")
+async def ai_virtual_try_on_async(request: AITryOnAsyncRequest):
+    """
+    Dispatches a try-on job without waiting for it to finish. Returns
+    immediately; the result is delivered later via POST to request.callback_url.
+    Used by the live (Vercel) backend so it never has to hold a request open
+    for the 1-3 minutes a real generation takes.
+    """
+    if not request.person_image:
+        return JSONResponse(status_code=400, content={"success": False, "message": "A photo of yourself is required."})
+    if not request.garment_image and not request.garment_image_url:
+        return JSONResponse(status_code=400, content={"success": False, "message": "A garment image is required."})
+
+    try:
+        person_path = _save_base64_image(request.person_image)
+        garment_path = (
+            _save_base64_image(request.garment_image) if request.garment_image
+            else _download_image(request.garment_image_url)
+        )
+    except Exception as e:
+        return JSONResponse(status_code=400, content={"success": False, "message": f"Could not read images: {e}"})
+
+    loop = asyncio.get_event_loop()
+    loop.run_in_executor(
+        _ai_tryon_executor,
+        _run_job_and_deliver,
+        request.job_id,
+        request.callback_url,
+        request.callback_secret,
+        person_path,
+        garment_path,
+        request.garment_category or request.garment_description,
+        request.seed,
+        request.denoise_steps,
+    )
+
+    return {"accepted": True, "job_id": request.job_id}
 
 
 if __name__ == "__main__":

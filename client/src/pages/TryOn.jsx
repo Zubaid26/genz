@@ -91,6 +91,22 @@ export default function TryOn() {
     return canvas.toDataURL('image/jpeg', 0.9);
   };
 
+  // The server dispatches the job and returns right away (it can't hold a
+  // Vercel request open for the 1-3 minutes a real GPU generation takes), so
+  // the actual result is fetched by polling /tryon/status/:jobId until the
+  // relay's callback has marked the job done or errored.
+  const pollJobUntilDone = async (jobId, { intervalMs = 3000, maxWaitMs = 240000 } = {}) => {
+    const start = Date.now();
+    while (Date.now() - start < maxWaitMs) {
+      const res = await API.get(`/tryon/status/${jobId}`);
+      const { status, result_image, message } = res.data || {};
+      if (status === 'done') return { success: true, result_image };
+      if (status === 'error') return { success: false, message };
+      await new Promise((r) => setTimeout(r, intervalMs));
+    }
+    return { success: false, message: 'Try-on timed out waiting for a result.' };
+  };
+
   const runTryOnOnce = async (photoDataUrl, denoiseSteps = 20) => {
     if (!photoDataUrl || busyRef.current) return;
     if (!selectedProductRef.current) {
@@ -100,17 +116,23 @@ export default function TryOn() {
     busyRef.current = true;
     setProcessing(true);
     try {
-      const res = await API.post('/tryon/ai-try-on', {
+      const startRes = await API.post('/tryon/ai-try-on', {
         person_image: photoDataUrl,
         garment_image_url: selectedProductRef.current.image_url,
         garment_description: selectedProductRef.current.name,
         garment_category: selectedProductRef.current.category,
         denoise_steps: denoiseSteps,
       });
-      if (res.data?.success && res.data?.result_image) {
-        setResultImage(`data:image/png;base64,${res.data.result_image}`);
+      const jobId = startRes.data?.jobId;
+      if (!startRes.data?.success || !jobId) {
+        toast.error(startRes.data?.message || 'AI try-on failed to start');
+        return;
+      }
+      const result = await pollJobUntilDone(jobId);
+      if (result.success && result.result_image) {
+        setResultImage(`data:image/png;base64,${result.result_image}`);
       } else {
-        toast.error(res.data?.message || 'AI try-on failed');
+        toast.error(result.message || 'AI try-on failed');
       }
     } catch (err) {
       toast.error(err.response?.data?.message || 'AI try-on request failed');
