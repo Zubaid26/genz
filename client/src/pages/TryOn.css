@@ -300,11 +300,19 @@
   overflow: hidden;
   border: 1px solid var(--card-border);
 }
-.vto-loading-overlay {
+.vto-updating-badge {
   position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,0.55);
-  min-height: 0;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
 }
 .vto-result-frame img {
   width: 100%;

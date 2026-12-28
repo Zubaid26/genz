@@ -94,8 +94,8 @@ export default function TryOn() {
   // The server dispatches the job and returns right away (it can't hold a
   // Vercel request open for the 1-3 minutes a real GPU generation takes), so
   // the actual result is fetched by polling /tryon/status/:jobId until the
-  // relay's callback has marked the job done or errored.
-  const pollJobUntilDone = async (jobId, { intervalMs = 3000, maxWaitMs = 240000 } = {}) => {
+  // try-on service's callback has marked the job done or errored.
+  const pollJobUntilDone = async (jobId, { intervalMs = 1500, maxWaitMs = 240000 } = {}) => {
     const start = Date.now();
     while (Date.now() - start < maxWaitMs) {
       const res = await API.get(`/tryon/status/${jobId}`);
@@ -143,15 +143,14 @@ export default function TryOn() {
   };
 
   // Continuously refreshes the result from the live camera feed while the
-  // session is open and Auto-update is on. Uses fewer diffusion steps (8)
-  // than a one-off upload, trading a little quality for ~4x the speed, so
-  // the preview refreshes roughly every 8-10s instead of 30-40s — still not
-  // real-time frame-by-frame video, but close to a continuous live look.
+  // session is open and Auto-update is on. Uses fewer diffusion steps (16)
+  // than a one-off capture (30) so the preview keeps refreshing every ~25s;
+  // below ~12 steps the output turns visibly soft.
   const runLiveLoop = async (sessionId) => {
     while (liveSessionRef.current === sessionId) {
       if (autoUpdateRef.current) {
         const frame = grabFrame();
-        if (frame) await runTryOnOnce(frame, 8);
+        if (frame) await runTryOnOnce(frame, 16);
       }
       if (liveSessionRef.current !== sessionId) break;
       await new Promise((r) => setTimeout(r, 300));
@@ -184,7 +183,7 @@ export default function TryOn() {
 
   const handleTryOnNow = () => {
     const frame = grabFrame();
-    if (frame) runTryOnOnce(frame, 8);
+    if (frame) runTryOnOnce(frame, 30);
   };
 
   const handleAITryOn = () => {
@@ -192,7 +191,7 @@ export default function TryOn() {
       toast.error('Upload a photo of yourself first');
       return;
     }
-    runTryOnOnce(personPhoto);
+    runTryOnOnce(personPhoto, 30);
   };
 
   return (
@@ -279,9 +278,14 @@ export default function TryOn() {
           <h2>3. Result {cameraOpen && autoUpdate && <span className="vto-live-dot">LIVE</span>}</h2>
           <div className="vto-result-frame">
             {resultImage && <img src={resultImage} alt="Try-on result" />}
-            {processing && (
-              <div className={`vto-loading ${resultImage ? 'vto-loading-overlay' : ''}`}>
-                <FiLoader className="spin" /> {resultImage ? 'Updating…' : 'Generating your look… this can take up to a minute.'}
+            {processing && resultImage && (
+              <div className="vto-updating-badge">
+                <FiLoader className="spin" /> Updating…
+              </div>
+            )}
+            {processing && !resultImage && (
+              <div className="vto-loading">
+                <FiLoader className="spin" /> Generating your look… this can take up to a minute.
               </div>
             )}
             {!resultImage && !processing && (
