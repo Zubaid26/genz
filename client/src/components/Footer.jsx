@@ -47,7 +47,7 @@ export default function Footer() {
         <div className="footer-brand-col">
           <div className="footer-brand-identity">
             <div className="footer-logo-mark">
-              <img src="/logo.png" alt="Gen-Z Threads" className="footer-logo-img" />
+              <img src="/logo-128.png" alt="Gen-Z Threads" className="footer-logo-img" />
             </div>
             <span className="footer-brand-name">GEN-Z THREADS</span>
           </div>

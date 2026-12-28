@@ -62,7 +62,7 @@
 /* ── Two Column Grid ── */
 .checkout-two-col-grid {
   display: grid;
-  grid-template-columns: 1fr 400px;
+  grid-template-columns: minmax(0, 1fr) 400px;
   gap: 40px;
   align-items: flex-start;
 }
@@ -743,7 +743,8 @@
 /* ── Responsive Queries ── */
 @media (max-width: 960px) {
   .checkout-two-col-grid {
-    grid-template-columns: 1fr;
+    /* minmax(0, …) lets the column shrink below its content's width on phones */
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
   .checkout-review-column {

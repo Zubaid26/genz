@@ -139,10 +139,11 @@ export default function Home() {
       <section className="hero-ref-section">
         <div className="hero-ref-media-layer">
           <img
-            src="/hero-models.png"
+            src="/hero-models.webp"
             alt="Gen-Z Threads Contemporary Collection"
             className="hero-ref-backdrop-img"
             loading="eager"
+            fetchPriority="high"
           />
           <div className="hero-ref-backdrop-gradient" aria-hidden="true" />
         </div>

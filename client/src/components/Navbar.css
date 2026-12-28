@@ -815,4 +815,32 @@
     padding: 8px 16px;
     font-size: 0.82rem;
   }
+
+  /* Keep every button inside the pill on phones. Search and the full name
+     are both in the mobile menu, so they can leave the bar here. */
+  .nav-pill-actions .nav-search-wrap,
+  .user-name-label {
+    display: none;
+  }
+
+  .nav-pill-actions {
+    gap: 6px;
+  }
+
+  .nav-floating-pill {
+    gap: 10px;
+    padding: 6px 6px 6px 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav-pill-icon-btn,
+  .mobile-hamburger-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .nav-pill-signin-btn {
+    padding: 7px 12px;
+  }
 }

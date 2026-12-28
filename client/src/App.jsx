@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
@@ -23,14 +24,15 @@ import OrderHistory from './pages/OrderHistory';
 import Profile from './pages/Profile';
 import UserDashboard from './pages/UserDashboard';
 import Wishlist from './pages/Wishlist';
+import NotFound from './pages/NotFound';
 
-// Admin Pages
-import AdminLayout from './pages/admin/AdminLayout';
-import AdminDashboard from './pages/admin/AdminDashboard';
-import ManageProducts from './pages/admin/ManageProducts';
-import ManageUsers from './pages/admin/ManageUsers';
-import ManageOrders from './pages/admin/ManageOrders';
-import Analytics from './pages/admin/Analytics';
+// Admin pages (and the charts library they use) load only when an admin opens them
+const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
+const ManageProducts = lazy(() => import('./pages/admin/ManageProducts'));
+const ManageUsers = lazy(() => import('./pages/admin/ManageUsers'));
+const ManageOrders = lazy(() => import('./pages/admin/ManageOrders'));
+const Analytics = lazy(() => import('./pages/admin/Analytics'));
 
 import { ThemeProvider } from './context/ThemeContext';
 
@@ -75,13 +77,15 @@ function AppShell() {
         <Route path="/wishlist" element={<ProtectedRoute><Wishlist /></ProtectedRoute>} />
 
         {/* Admin Routes — shared sidebar layout */}
-        <Route path="/admin" element={<AdminRoute><AdminLayout /></AdminRoute>}>
+        <Route path="/admin" element={<AdminRoute><Suspense fallback={<div className="route-loading">Loading…</div>}><AdminLayout /></Suspense></AdminRoute>}>
           <Route index element={<AdminDashboard />} />
           <Route path="products" element={<ManageProducts />} />
           <Route path="users" element={<ManageUsers />} />
           <Route path="orders" element={<ManageOrders />} />
           <Route path="analytics" element={<Analytics />} />
         </Route>
+
+        <Route path="*" element={<NotFound />} />
       </Routes>
       {!isAdmin && <Footer />}
     </>

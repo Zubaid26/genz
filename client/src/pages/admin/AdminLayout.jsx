@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, Suspense } from 'react';
 import { NavLink, Outlet, Link } from 'react-router-dom';
 import {
   FiGrid, FiPackage, FiUsers, FiShoppingBag, FiBarChart2,
@@ -68,7 +68,9 @@ export default function AdminLayout() {
       </aside>
 
       <main className="admin-main">
-        <Outlet />
+        <Suspense fallback={<div className="route-loading">Loading…</div>}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   );

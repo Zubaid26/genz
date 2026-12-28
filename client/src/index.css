@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+/* Fonts are loaded once, by the <link> in index.html */
 
 :root {
   /* Brand Typography */
@@ -343,4 +343,11 @@ input, textarea, select {
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+.route-loading {
+  padding: 120px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
 }

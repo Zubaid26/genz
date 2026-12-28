@@ -49,7 +49,7 @@ export default function Register() {
     <div className="auth-editorial-page">
       <div className="auth-editorial-card">
         <div className="auth-brand-badge">
-          <img src="/logo.png" alt="Gen-Z Threads" className="auth-logo-img" />
+          <img src="/logo-128.png" alt="Gen-Z Threads" className="auth-logo-img" />
           <span className="auth-brand-word">GEN-Z THREADS</span>
         </div>
 
