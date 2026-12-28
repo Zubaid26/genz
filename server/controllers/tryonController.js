@@ -1,7 +1,7 @@
 const TryOnSession = require('../models/TryOnSession');
 const TryOnJob = require('../models/TryOnJob');
 
-const TRYON_API_URL = process.env.TRYON_API_URL || 'http://localhost:2000';
+const TRYON_API_URL = process.env.TRYON_API_URL || 'http://localhost:2100';
 const TRYON_CALLBACK_SECRET = process.env.TRYON_CALLBACK_SECRET || '';
 
 async function proxyJson(path, options = {}) {
@@ -53,7 +53,7 @@ exports.getHealth = async (req, res) => {
     res.status(503).json({
       status: 'unavailable',
       model_loaded: false,
-      message: 'Virtual Try-On API is not running. Start it on port 2000.',
+      message: 'Virtual Try-On service is not running. Start fashn-vton-1.5/tryon_server.py on port 2100.',
       error: error.message
     });
   }
