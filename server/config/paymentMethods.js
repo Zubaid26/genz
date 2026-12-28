@@ -53,7 +53,7 @@ const METHODS = [
     description: 'Pay to our verified JazzCash merchant account.',
     provider: 'jazzcash',
     requiresPayment: true,
-    merchantName: process.env.JAZZCASH_MERCHANT_NAME || 'Gen-Z Threads / Muhammad Zubaid',
+    merchantName: process.env.JAZZCASH_MERCHANT_NAME || 'Gen-Z Threads / Asia Parveen',
     merchantNumber: process.env.JAZZCASH_MERCHANT_NUMBER || '0300 1234567',
     fields: ['merchantName', 'merchantNumber', 'customerMobile', 'transactionId', 'receipt'],
     isAvailable: () => true
@@ -64,7 +64,7 @@ const METHODS = [
     description: 'Pay to our verified Easypaisa merchant account.',
     provider: 'easypaisa',
     requiresPayment: true,
-    merchantName: process.env.EASYPAISA_MERCHANT_NAME || 'Gen-Z Threads / Muhammad Zubaid',
+    merchantName: process.env.EASYPAISA_MERCHANT_NAME || 'Gen-Z Threads / Asia Parveen',
     merchantNumber: process.env.EASYPAISA_MERCHANT_NUMBER || '0345 1234567',
     fields: ['merchantName', 'merchantNumber', 'customerMobile', 'transactionId', 'receipt'],
     isAvailable: () => true

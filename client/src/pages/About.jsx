@@ -117,7 +117,7 @@ export default function About() {
                 "Fashion is not just what you wear; it's how you express your heritage in the digital age."
               </blockquote>
               <div className="quote-author">
-                <strong>Muhammad Zubaid</strong>
+                <strong>Asia Parveen</strong>
                 <span>Founder & Creative Lead, Gen-Z Threads</span>
               </div>
             </div>

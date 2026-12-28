@@ -53,7 +53,7 @@ const DEFAULT_PAYMENT_METHODS = [
     description: 'Pay to our verified JazzCash merchant account.',
     provider: 'jazzcash',
     requiresPayment: true,
-    merchantName: 'Gen-Z Threads / Muhammad Zubaid',
+    merchantName: 'Gen-Z Threads / Asia Parveen',
     merchantNumber: '0300 1234567',
     fields: ['merchantName', 'merchantNumber', 'customerMobile', 'transactionId', 'receipt']
   },
@@ -63,7 +63,7 @@ const DEFAULT_PAYMENT_METHODS = [
     description: 'Pay to our verified Easypaisa merchant account.',
     provider: 'easypaisa',
     requiresPayment: true,
-    merchantName: 'Gen-Z Threads / Muhammad Zubaid',
+    merchantName: 'Gen-Z Threads / Asia Parveen',
     merchantNumber: '0345 1234567',
     fields: ['merchantName', 'merchantNumber', 'customerMobile', 'transactionId', 'receipt']
   }
@@ -165,7 +165,7 @@ export default function Checkout() {
       payment_reference: payment?.reference,
       payment_signature: payment?.signature,
       payer_mobile: wallet.customerMobile || payment?.mobile || '',
-      merchant_account_name: selectedMethod?.merchantName || payment?.merchantAccountName || 'Gen-Z Threads / Muhammad Zubaid',
+      merchant_account_name: selectedMethod?.merchantName || payment?.merchantAccountName || 'Gen-Z Threads / Asia Parveen',
       merchant_account_number: selectedMethod?.merchantNumber || payment?.merchantAccountNumber || (selectedMethod?.id === 'easypaisa' ? '0345 1234567' : '0300 1234567'),
       customer_mobile: wallet.customerMobile || '',
       transaction_id: wallet.transactionId || payment?.transactionId || '',
@@ -233,7 +233,7 @@ export default function Checkout() {
           method: selectedMethod.id,
           customerMobile: wallet.customerMobile,
           transactionId: wallet.transactionId,
-          merchantAccountName: selectedMethod.merchantName || 'Gen-Z Threads / Muhammad Zubaid',
+          merchantAccountName: selectedMethod.merchantName || 'Gen-Z Threads / Asia Parveen',
           merchantAccountNumber: selectedMethod.merchantNumber || (selectedMethod.id === 'easypaisa' ? '0345 1234567' : '0300 1234567')
         });
         payment = res.data;
@@ -366,7 +366,7 @@ export default function Checkout() {
     }
 
     // ── Wallet fields (JazzCash / Easypaisa) ──────────────────────
-    const merchantName = selectedMethod.merchantName || 'Gen-Z Threads / Muhammad Zubaid';
+    const merchantName = selectedMethod.merchantName || 'Gen-Z Threads / Asia Parveen';
     const merchantNumber = selectedMethod.merchantNumber || (selectedMethod.id === 'easypaisa' ? '0345 1234567' : '0300 1234567');
 
     return (
