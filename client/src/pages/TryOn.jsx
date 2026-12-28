@@ -148,7 +148,8 @@ export default function TryOn() {
   // below ~12 steps the output turns visibly soft.
   const runLiveLoop = async (sessionId) => {
     while (liveSessionRef.current === sessionId) {
-      if (autoUpdateRef.current) {
+      // Wait quietly for a garment instead of toasting every 300ms
+      if (autoUpdateRef.current && selectedProductRef.current) {
         const frame = grabFrame();
         if (frame) await runTryOnOnce(frame, 16);
       }
